@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
 import type { Food } from "@/types/food";
 
@@ -14,6 +14,7 @@ export default function AddFoodForm({ onAdd }: Props) {
   const [category, setCategory] = useState("Vegetables");
   const [quantity, setQuantity] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
+  const [today, setToday] = useState("");
 
   const [errors, setErrors] = useState({
     name: "",
@@ -21,15 +22,14 @@ export default function AddFoodForm({ onAdd }: Props) {
     expiryDate: "",
   });
 
-  // Local date in YYYY-MM-DD format
-  const today = (() => {
+  // Set today's date on client side only
+  useEffect(() => {
     const date = new Date();
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  })();
+    setToday(`${year}-${month}-${day}`);
+  }, []);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
