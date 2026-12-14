@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FreshFirst
 
-## Getting Started
+**Which item do I use first? FreshFirst answers in one glance.**
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## The problem
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- People forget the date printed on the packet. Usable food gets thrown away — or eaten too late.
+- Existing apps ask for an account, a database, or show so many features that nobody finds the
+  one answer that matters.
+- The real question is one sentence long: ***“Which item on my shelf must I use first?”***
+  No app answers that in ten seconds, without a login.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The solution
 
-## Learn More
+One simple web page. Type a food name and the date on the packet — FreshFirst does the rest:
 
-To learn more about Next.js, take a look at the following resources:
+- **Automatic status** for every item: `Expired` · `Use Today` · `Use Soon` · `Fresh`
+- **Use First card** — always names the item closest to its date within the next 3 days
+- **Quick meal idea** — one short AI sentence for that item (works offline from a built-in list,
+  so the button never fails)
+- **Live counters** — total, expired, today, soon, fresh; update instantly
+- **Search, status filters and smart sort** — nearest date always on top, expired first
+- **Auto-save** — the list is still there after a refresh; no account needed
+- **Remove, dark/light theme, phone-friendly layout** — same features on every screen
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Limitations (what it does NOT do)
 
-## Deploy on Vercel
+- **It does not judge food safety.** It only shows the dates you type in. Always check the
+  packet and how the food was stored — the app says this on screen too.
+- **No accounts, no cloud, no sync.** Your list lives in one browser on one device.
+- **No barcode scanning, no photos, no notifications** — not in this version.
+- **Without internet**, the AI meal idea falls back to the built-in list (the button still works).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Honest claim
+
+> FreshFirst shows the dates you enter and tells you what to use first.
+> It does not decide whether food is safe — you still check the packet.
