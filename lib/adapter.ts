@@ -58,8 +58,9 @@ function mapBackendStatusToUI(backendStatus: BackendStatus): UIFoodStatus {
 
 /**
  * Map UI status to backend status (best effort)
+ * Note: Exported for future use if UI needs to send status to backend
  */
-function mapUIStatusToBackend(uiStatus: UIFoodStatus): BackendStatus {
+export function mapUIStatusToBackend(uiStatus: UIFoodStatus): BackendStatus {
   switch (uiStatus) {
     case "expired":
       return "Expired";

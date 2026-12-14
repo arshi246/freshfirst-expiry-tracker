@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { Food } from "@/types/food";
 
@@ -9,27 +9,25 @@ type Props = {
   onAdd: (food: Food) => void;
 };
 
+function getTodayString(): string {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export default function AddFoodForm({ onAdd }: Props) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState("Vegetables");
   const [quantity, setQuantity] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
-  const [today, setToday] = useState("");
 
   const [errors, setErrors] = useState({
     name: "",
     quantity: "",
     expiryDate: "",
   });
-
-  // Set today's date on client side only
-  useEffect(() => {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    setToday(`${year}-${month}-${day}`);
-  }, []);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -50,7 +48,7 @@ export default function AddFoodForm({ onAdd }: Props) {
 
     if (!expiryDate) {
       newErrors.expiryDate = "Please select an expiry date.";
-    } else if (expiryDate < today) {
+    } else if (expiryDate < getTodayString()) {
       newErrors.expiryDate = "Expiry date cannot be in the past.";
     }
 
@@ -195,7 +193,6 @@ export default function AddFoodForm({ onAdd }: Props) {
 
           <input
             type="date"
-            min={today}
             value={expiryDate}
             onChange={(e) => {
               setExpiryDate(e.target.value);
