@@ -110,6 +110,8 @@ Always check the food's appearance, smell, storage conditions, and package instr
 - **Hamza Yaseen** — *Logic & Backend:* core logic, status engine, data storage, API integration, and the test suite — [hamza.sce1@gmail.com](mailto:hamza.sce1@gmail.com)
 - **Faraz Sohail** — *UI & Frontend:* page structure, components, styling, and responsive design — [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
 
+**Live Demo:** [https://freshfirst-expiry-tracker.vercel.app/](https://freshfirst-expiry-tracker.vercel.app/)
+
 ## 📄 License
 
 Private project — intended for personal and educational use.
