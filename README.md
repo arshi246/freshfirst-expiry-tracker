@@ -37,35 +37,7 @@ FreshFirst is designed to solve the common problem of food waste in households. 
 - **Jest** - Testing framework
 - **ts-jest** - TypeScript support for Jest
 
-## 🚀 Getting Started
 
-### Prerequisites
-- Node.js (version 20 or higher)
-- npm, yarn, pnpm, or bun package manager
-
-### Installation
-
-1. Navigate to the project directory:
-```bash
-cd my-app
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run the development server:
-```bash
-npm run dev
-```
-
-4. Open your browser and visit:
-```
-http://localhost:3000
-```
-
-The application will start and you'll see the FreshFirst dashboard.
 
 ## 📖 How to Use
 
@@ -104,9 +76,9 @@ The application will start and you'll see the FreshFirst dashboard.
 
 This project was developed by:
 
-- **Faraz Sohail** - [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
-- **Arshi Nisar** - [nisararshi25@gmail.com](mailto:nisararshi25@gmail.com)
 - **Hamza Yaseen** - [hamza.sce1@gmail.com](mailto:hamza.sce1@gmail.com)
+- **Arshi Nisar** - [nisararshi25@gmail.com](mailto:nisararshi25@gmail.cuoom)
+- **Faraz Sohail** - [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
 
 ## 📄 License
 
