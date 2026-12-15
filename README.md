@@ -84,6 +84,5 @@ This project was developed by:
 
 This project is private and intended for personal or educational use.
 
----
 
 **FreshFirst** - Keep food fresh, reduce food waste. 🌱
