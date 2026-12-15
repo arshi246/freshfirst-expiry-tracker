@@ -26,6 +26,7 @@ type StatCard =
   | {
       title: string;
       value: number;
+      subtitle: string;
       percentage: number;
       icon: LucideIcon;
       iconChip: string;
@@ -84,7 +85,7 @@ export default function StatsCards({ foods }: Props) {
     {
       title: "Total Foods",
       value: total,
-      subtitle: total > 0 ? "Across 3 statuses" : "Items stored",
+      subtitle: "Items stored",
       icon: Package,
       iconChip: "bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-300",
       number: "text-green-700 dark:text-green-400",
@@ -97,6 +98,12 @@ export default function StatsCards({ foods }: Props) {
           : status === "expiring"
             ? "Expiring Soon"
             : "Expired",
+      subtitle:
+        status === "fresh"
+          ? "Good to consume"
+          : status === "expiring"
+            ? "Use them soon"
+            : "Check these items",
       value: counts[status],
       percentage: roundedPercentages[index],
       ...statusStyles[status],
@@ -144,11 +151,16 @@ export default function StatsCards({ foods }: Props) {
                 </p>
               ) : (
                 <>
-                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                    {stat.percentage}% of items
-                  </p>
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {stat.subtitle}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {stat.percentage}% of items
+                    </p>
+                  </div>
 
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-white/10">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-white/10">
                     <div
                       className={`h-full rounded-full ${stat.fill}`}
                       style={{ width: `${stat.percentage}%` }}
