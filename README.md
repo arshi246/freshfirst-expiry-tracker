@@ -58,31 +58,60 @@ npm install
 3. Run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open your browser and visit:
+```
+http://localhost:3000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application will start and you'll see the FreshFirst dashboard.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📖 How to Use
 
-## Learn More
+### Adding Food Items
+1. Use the "Add New Food Item" form at the top of the page
+2. Enter food name, category, quantity, and expiry date
+3. Click "Add Food Item" to save
 
-To learn more about Next.js, take a look at the following resources:
+### Managing Your Inventory
+- **Search**: Use the search bar to find items by name or category
+- **Filter**: Click filter chips to view all items, only fresh, expiring, or expired items
+- **Edit**: Click the edit icon on any food item to update its details
+- **Delete**: Click the trash icon to remove an item (you can undo this action)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Using Smart Features
+- **Dashboard Stats**: View total items, fresh count, expiring soon, and expired items
+- **Use First Card**: Check the right sidebar to see which items should be used immediately
+- **Meal Suggestions**: Get recipe ideas based on items about to expire
+- **Safety Note**: Read food safety guidelines and tips
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Data Management
+- **Export Data**: Download your food inventory as a JSON file
+- **Import Data**: Load food data from a JSON file
+- **Load Example**: Try the app with sample data
 
-## Deploy on Vercel
+## 💡 Why FreshFirst is Helpful
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Reduce Food Waste** - Know exactly what needs to be used before it expires
+- **Save Money** - Avoid throwing away expired food by using it in time
+- **Stay Organized** - Keep all your food inventory in one place
+- **Plan Better** - Make informed decisions about grocery shopping and meal planning
+- **Health & Safety** - Ensure you're consuming food within safe timeframes
+- **Environmental Impact** - Contribute to reducing global food waste
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👥 Contributors
+
+This project was developed by:
+
+- **Faraz Sohail** - [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
+- **Arshi Nisar** - [nisararshi25@gmail.com](mailto:nisararshi25@gmail.com)
+- **Hamza Yaseen** - [hamza.sce1@gmail.com](mailto:hamza.sce1@gmail.com)
+
+## 📄 License
+
+This project is private and intended for personal or educational use.
+
+---
+
+**FreshFirst** - Keep food fresh, reduce food waste. 🌱
