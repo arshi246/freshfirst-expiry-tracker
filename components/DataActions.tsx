@@ -10,15 +10,27 @@ import { getExampleData } from "@/lib/exampleData";
 type Props = {
   foods: Food[];
   onImport: (foods: Food[]) => void;
-  onLoadExample: (foods: Food[]) => void;
+  onLoadExample: (foods: Food[]) => number;
 };
 
 const buttonStyles =
-  "flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-green-500 hover:text-green-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-green-500 dark:hover:text-green-400";
+  "flex items-center gap-2 rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm transition hover:-translate-y-0.5 hover:border-green-500 hover:bg-green-50 hover:text-green-700 active:translate-y-0 active:scale-[0.99] dark:border-white/10 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:border-green-500 dark:hover:bg-green-950/40 dark:hover:text-green-400";
 
 export default function DataActions({ foods, onImport, onLoadExample }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const messageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  function showMessage(nextMessage: string) {
+    if (messageTimerRef.current) clearTimeout(messageTimerRef.current);
+
+    setMessage(nextMessage);
+    messageTimerRef.current = setTimeout(() => {
+      setMessage("");
+      messageTimerRef.current = null;
+    }, 4000);
+  }
 
   function handleExport() {
     downloadJSON(foodsToFoodItems(foods));
@@ -41,8 +53,13 @@ export default function DataActions({ foods, onImport, onLoadExample }: Props) {
   }
 
   function handleLoadExample() {
-    onLoadExample(foodItemsToFoods(getExampleData()));
+    const addedCount = onLoadExample(foodItemsToFoods(getExampleData()));
     setError("");
+    showMessage(
+      addedCount > 0
+        ? `${addedCount} example items added`
+        : "Example data is already in your list"
+    );
   }
 
   return (
@@ -84,6 +101,12 @@ export default function DataActions({ foods, onImport, onLoadExample }: Props) {
       {error && (
         <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
           {error}
+        </p>
+      )}
+
+      {message && (
+        <p role="status" aria-live="polite" className="mt-2 text-sm text-green-700 dark:text-green-400">
+          {message}
         </p>
       )}
     </section>

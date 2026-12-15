@@ -27,10 +27,10 @@ export default function FilterChips({
           type="button"
           onClick={() => onFilterChange(filter.value)}
           aria-pressed={activeFilter === filter.value}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+          className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] ${
             activeFilter === filter.value
-              ? "bg-green-700 text-white"
-              : "border border-gray-200 bg-white text-gray-600 hover:border-green-500 hover:text-green-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-green-500 dark:hover:text-green-400"
+              ? "border-green-700 bg-green-700 text-white shadow-sm dark:border-green-600 dark:bg-green-600"
+              : "border-gray-200 bg-gray-50 text-gray-600 hover:-translate-y-0.5 hover:border-green-500 hover:bg-green-50 hover:text-green-700 dark:border-white/10 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-green-500 dark:hover:bg-green-950/40 dark:hover:text-green-400"
           }`}
         >
           {filter.label}

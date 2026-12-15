@@ -4,17 +4,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8faf7;
+  --background: #f5f8f4;
   --foreground: #17231c;
-  --primary: #2f855a;
-  --muted: #647067;
+  --primary: #237a4b;
+  --muted: #617067;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0b120e;
+  --background: #0d1511;
   --foreground: #e5efe8;
-  --primary: #4ade80;
+  --primary: #55d98a;
   --muted: #9caaa1;
   color-scheme: dark;
 }
@@ -22,8 +22,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @keyframes undo-countdown {
@@ -57,6 +57,47 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   margin: 0;
+}
+
+::selection {
+  background: rgb(34 197 94 / 0.2);
+}
+
+button,
+a,
+input,
+select {
+  transition-duration: 180ms;
+  transition-property: color, background-color, border-color, box-shadow,
+    opacity, transform;
+  transition-timing-function: ease-out;
+}
+
+button:not(:disabled),
+a {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgb(34 197 94 / 0.3);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

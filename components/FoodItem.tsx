@@ -11,10 +11,22 @@ type Props = {
   onEdit: (updatedFood: Food) => void;
 };
 
-const statusStyles = {
-  fresh: "bg-green-100 text-green-700",
-  expiring: "bg-orange-100 text-orange-700",
-  expired: "bg-red-100 text-red-700",
+const statusPillStyles = {
+  fresh: "bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-300",
+  expiring: "bg-orange-100 text-orange-800 dark:bg-orange-500/20 dark:text-orange-300",
+  expired: "bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300",
+};
+
+const statusDotStyles = {
+  fresh: "bg-green-600 dark:bg-green-400",
+  expiring: "bg-orange-600 dark:bg-orange-400",
+  expired: "bg-red-600 dark:bg-red-400",
+};
+
+const statusAccentStyles = {
+  fresh: "border-l-green-600 dark:border-l-green-400",
+  expiring: "border-l-orange-600 dark:border-l-orange-400",
+  expired: "border-l-red-600 dark:border-l-red-400",
 };
 
 export default function FoodItem({ food, onDelete, onEdit }: Props) {
@@ -59,7 +71,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+    <div className={`rounded-2xl border border-l-4 border-gray-200/80 bg-white p-5 shadow-[0_8px_30px_rgb(15_23_42/0.04)] transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-gray-900/80 dark:shadow-none dark:hover:border-white/20 ${statusAccentStyles[food.status]}`}>
 
       {isEditing ? (
         <form
@@ -75,7 +87,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
               type="button"
               onClick={handleCancel}
               aria-label="Cancel editing"
-              className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 dark:hover:bg-gray-800"
             >
               <X size={19} />
             </button>
@@ -90,7 +102,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400"
                 required
               />
             </div>
@@ -102,7 +114,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400"
               >
                 <option>Vegetables</option>
                 <option>Fruits</option>
@@ -121,7 +133,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
                 type="text"
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400"
                 required
               />
             </div>
@@ -134,7 +146,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
                 type="date"
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400"
                 required
               />
             </div>
@@ -147,7 +159,7 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
-              className="flex items-center gap-2 rounded-xl bg-green-700 px-4 py-2.5 font-semibold text-white transition hover:bg-green-800"
+              className="flex items-center gap-2 rounded-xl bg-green-700 px-4 py-2.5 font-semibold text-white transition hover:bg-green-800 active:scale-[0.98] dark:bg-green-600 dark:hover:bg-green-500"
             >
               <Save size={17} />
               Save Changes
@@ -173,8 +185,9 @@ export default function FoodItem({ food, onDelete, onEdit }: Props) {
               </h3>
 
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusStyles[food.status]}`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold capitalize ${statusPillStyles[food.status]}`}
               >
+                <span className={`h-1.5 w-1.5 rounded-full ${statusDotStyles[food.status]}`} />
                 {food.status === "expiring"
                   ? "Expiring Soon"
                   : food.status}

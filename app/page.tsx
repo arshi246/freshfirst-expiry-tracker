@@ -175,20 +175,22 @@ export default function Home() {
   }
 
   // Merge example data, skipping items that already exist
-  function handleLoadExample(exampleFoods: Food[]) {
+  function handleLoadExample(exampleFoods: Food[]): number {
+    const existing = new Set(
+      foods.map((food) => `${food.name.toLowerCase()}|${food.expiryDate}`)
+    );
+
+    const additions = exampleFoods
+      .filter(
+        (food) => !existing.has(`${food.name.toLowerCase()}|${food.expiryDate}`)
+      )
+      .map(calculateFoodStatus);
+
     setFoods((previous) => {
-      const existing = new Set(
-        previous.map((food) => `${food.name.toLowerCase()}|${food.expiryDate}`)
-      );
-
-      const additions = exampleFoods
-        .filter(
-          (food) => !existing.has(`${food.name.toLowerCase()}|${food.expiryDate}`)
-        )
-        .map(calculateFoodStatus);
-
       return [...previous, ...additions];
     });
+
+    return additions.length;
   }
 
   // Search, filter, and sort foods
@@ -205,12 +207,12 @@ export default function Home() {
   }, [foods, search, activeFilter]);
 
   return (
-    <main className="min-h-screen bg-[#f8faf7] dark:bg-gray-950">
+    <main className="min-h-screen bg-[#f5f8f4] dark:bg-[#0d1511]">
 
       {/* Header */}
       <Header />
 
-      <div className="mx-auto max-w-7xl px-5 py-10">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
 
         {/* Dashboard and Statistics */}
         <Dashboard foods={foods} />
@@ -223,7 +225,7 @@ export default function Home() {
         />
 
         {/* Main Layout */}
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
 
           {/* Left Section */}
           <div className="space-y-6 lg:col-span-2">
@@ -232,10 +234,11 @@ export default function Home() {
             <AddFoodForm onAdd={handleAddFood} />
 
             {/* Search and Filters */}
-            <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <section className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_8px_30px_rgb(15_23_42/0.04)] dark:border-white/10 dark:bg-gray-900/80 dark:shadow-none">
 
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                  <span aria-hidden="true" className="h-5 w-1 rounded-full bg-green-600 dark:bg-green-400" />
                   Find Your Food
                 </h2>
 
@@ -280,7 +283,7 @@ export default function Home() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-12 border-t border-gray-200 py-6 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
+        <footer className="mt-14 border-t border-gray-200/80 py-7 text-center text-sm text-gray-500 dark:border-white/10 dark:text-gray-400">
           © 2026 FreshFirst. Keep food fresh, reduce food waste.
         </footer>
 

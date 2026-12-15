@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 
 export default function SafetyNote() {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
+    <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-5 shadow-sm dark:border-blue-900 dark:bg-blue-950/40 dark:shadow-none">
 
       {/* Safety Icon */}
       <ShieldCheck

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import type { Food } from "@/types/food";
 import { getStatus, mapBackendStatusToUI } from "@/lib/status";
@@ -23,6 +23,8 @@ export default function AddFoodForm({ onAdd }: Props) {
   const [category, setCategory] = useState("Vegetables");
   const [quantity, setQuantity] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
+  const confirmationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [confirmation, setConfirmation] = useState("");
 
   const [errors, setErrors] = useState({
     name: "",
@@ -67,14 +69,23 @@ export default function AddFoodForm({ onAdd }: Props) {
     const backendStatus = getStatus(expiryDate);
     const uiStatus = mapBackendStatusToUI(backendStatus);
 
+    const addedFoodName = name.trim();
+
     onAdd({
       id: Date.now(),
-      name: name.trim(),
+      name: addedFoodName,
       category,
       quantity: quantity.trim(),
       expiryDate,
       status: uiStatus,
     });
+
+    if (confirmationTimerRef.current) clearTimeout(confirmationTimerRef.current);
+    setConfirmation(`"${addedFoodName}" added to your list`);
+    confirmationTimerRef.current = setTimeout(() => {
+      setConfirmation("");
+      confirmationTimerRef.current = null;
+    }, 4000);
 
     setName("");
     setCategory("Vegetables");
@@ -91,16 +102,22 @@ export default function AddFoodForm({ onAdd }: Props) {
   return (
     <section
       id="add-food"
-      className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+      className="rounded-2xl border border-gray-200/80 border-t-4 border-t-green-600 bg-white p-6 shadow-[0_12px_34px_rgb(15_23_42/0.06)] dark:border-white/10 dark:border-t-green-500 dark:bg-gray-900/80 dark:shadow-none"
     >
-      <div className="mb-5">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-          Add New Food
-        </h2>
+      <div className="mb-6 flex items-start gap-3">
+        <div className="rounded-xl bg-green-100 p-2 text-green-700 dark:bg-green-900/40 dark:text-green-300">
+          <Plus size={19} />
+        </div>
 
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Enter food details to track its freshness.
-        </p>
+        <div>
+          <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+            Add New Food
+          </h2>
+
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            Enter food details to track its freshness.
+          </p>
+        </div>
       </div>
 
       <form
@@ -121,7 +138,7 @@ export default function AddFoodForm({ onAdd }: Props) {
               setErrors((prev) => ({ ...prev, name: "" }));
             }}
             placeholder="e.g. Milk"
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:bg-gray-900 dark:text-gray-100 ${
+            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400 ${
               errors.name
                 ? "border-red-500"
                 : "border-gray-200 dark:border-gray-700"
@@ -147,7 +164,7 @@ export default function AddFoodForm({ onAdd }: Props) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+            className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400"
           >
             <option>Vegetables</option>
             <option>Fruits</option>
@@ -172,7 +189,7 @@ export default function AddFoodForm({ onAdd }: Props) {
               setErrors((prev) => ({ ...prev, quantity: "" }));
             }}
             placeholder="e.g. 2 packs"
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:bg-gray-900 dark:text-gray-100 ${
+            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400 ${
               errors.quantity
                 ? "border-red-500"
                 : "border-gray-200 dark:border-gray-700"
@@ -207,7 +224,7 @@ export default function AddFoodForm({ onAdd }: Props) {
               setExpiryDate(e.target.value);
               setErrors((prev) => ({ ...prev, expiryDate: "" }));
             }}
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none focus:border-green-600 dark:bg-gray-900 dark:text-gray-100 ${
+            className={`w-full rounded-xl border bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-500/10 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-green-400 ${
               errors.expiryDate
                 ? "border-red-500"
                 : "border-gray-200 dark:border-gray-700"
@@ -232,12 +249,18 @@ export default function AddFoodForm({ onAdd }: Props) {
         {/* Submit Button */}
         <button
           type="submit"
-          className="flex items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800 md:col-span-2"
+          className="flex items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3.5 font-semibold text-white shadow-[0_8px_18px_rgb(21_128_61/0.2)] transition hover:-translate-y-0.5 hover:bg-green-800 active:translate-y-0 dark:bg-green-600 dark:hover:bg-green-500 md:col-span-2"
         >
           <Plus size={18} />
           Add Food Item
         </button>
       </form>
+
+      {confirmation && (
+        <p role="status" aria-live="polite" className="mt-4 text-sm text-green-700 dark:text-green-400">
+          {confirmation}
+        </p>
+      )}
     </section>
   );
 }

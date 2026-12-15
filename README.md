@@ -1,88 +1,72 @@
-# FreshFirst - Expiry Tracker 🍎
+# FreshFirst
 
-**FreshFirst** is a smart food management application that helps you track food expiry dates, reduce food waste, and keep your kitchen organized. Never let food go to waste again with intelligent tracking, meal suggestions, and expiry notifications.
+FreshFirst is a food expiry tracker built with Next.js. It helps you record food items, see their expiry status, and decide what to use next. Data is stored locally in the browser.
 
-## 🌟 About
+## Features
 
-FreshFirst is designed to solve the common problem of food waste in households. The application provides a simple and intuitive interface to track all your food items, their expiry dates, and current status (fresh, expiring soon, or expired). With smart features like meal suggestions based on items about to expire and comprehensive statistics, FreshFirst makes food management effortless.
+- Add, edit, and delete food items with validation
+- Track four expiry states: Expired, Use Today, Use Soon, and Fresh
+- Search and filter the food list
+- Dashboard counts and a Use First recommendation
+- Meal suggestions with a fallback for unavailable responses
+- Delete with undo
+- Import and export inventory data as JSON
+- Load example data
+- Dark mode and responsive layouts
+- Local storage persistence
 
-## ✨ Features
+## Tech stack
 
-- **Smart Food Tracking** - Add and manage food items with categories, quantities, and expiry dates
-- **Intelligent Status Monitoring** - Automatic status calculation (fresh, expiring soon, expired) with daily updates
-- **Advanced Search & Filtering** - Quickly find items by name, category, or status
-- **Dashboard Statistics** - Visual overview of your food inventory with real-time stats
-- **Use First Recommendations** - See which items should be consumed first to avoid waste
-- **Meal Suggestions** - Get smart meal ideas based on items about to expire
-- **Undo Functionality** - Accidentally deleted an item? Undo it instantly
-- **Data Export/Import** - Export your food data as JSON or import from existing files
-- **Example Data** - Load sample data to explore features
-- **Dark Mode** - Comfortable viewing experience in any lighting condition
-- **Local Storage** - All data persists locally in your browser
-- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
+- Next.js 16 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Lucide React icons
+- Jest and ESLint
 
-## 🛠️ Technologies Used
+## Getting started
 
-### Frontend Framework
-- **Next.js 16.5.1** - React framework with App Router
-- **React 19.3.1** - UI library with latest features
-- **TypeScript 5** - Type-safe development
+Install dependencies:
 
-### Styling
-- **Tailwind CSS 4.3.3** - Utility-first CSS framework
-- **Lucide React** - Beautiful icon library
+```bash
+npm install
+```
 
-### Development Tools
-- **ESLint** - Code linting and quality
-- **Jest** - Testing framework
-- **ts-jest** - TypeScript support for Jest
+Start the development server:
 
+```bash
+npm run dev
+```
 
+Run the test suite:
 
-## 📖 How to Use
+```bash
+npm test
+```
 
-### Adding Food Items
-1. Use the "Add New Food Item" form at the top of the page
-2. Enter food name, category, quantity, and expiry date
-3. Click "Add Food Item" to save
+Build the production app:
 
-### Managing Your Inventory
-- **Search**: Use the search bar to find items by name or category
-- **Filter**: Click filter chips to view all items, only fresh, expiring, or expired items
-- **Edit**: Click the edit icon on any food item to update its details
-- **Delete**: Click the trash icon to remove an item (you can undo this action)
+```bash
+npm run build
+```
 
-### Using Smart Features
-- **Dashboard Stats**: View total items, fresh count, expiring soon, and expired items
-- **Use First Card**: Check the right sidebar to see which items should be used immediately
-- **Meal Suggestions**: Get recipe ideas based on items about to expire
-- **Safety Note**: Read food safety guidelines and tips
+Open the development server at `http://localhost:3000`.
 
-### Data Management
-- **Export Data**: Download your food inventory as a JSON file
-- **Import Data**: Load food data from a JSON file
-- **Load Example**: Try the app with sample data
+## Food safety note
 
-## 💡 Why FreshFirst is Helpful
+Always check food appearance, smell, storage conditions, and package instructions. An expiry date tracker cannot guarantee that food is safe to eat.
 
-- **Reduce Food Waste** - Know exactly what needs to be used before it expires
-- **Save Money** - Avoid throwing away expired food by using it in time
-- **Stay Organized** - Keep all your food inventory in one place
-- **Plan Better** - Make informed decisions about grocery shopping and meal planning
-- **Health & Safety** - Ensure you're consuming food within safe timeframes
-- **Environmental Impact** - Contribute to reducing global food waste
+## Contributors
 
-## 👥 Contributors
+- **Hamza Yaseen** — [hamza.sce1@gmail.com](mailto:hamza.sce1@gmail.com)
+- **Arshi Nisar** — [nisararshi25@gmail.com](mailto:nisararshi25@gmail.com)
+- **Faraz Sohail** — [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
 
-This project was developed by:
+## Team & Roles
 
-- **Hamza Yaseen** - [hamza.sce1@gmail.com](mailto:hamza.sce1@gmail.com)
-- **Arshi Nisar** - [nisararshi25@gmail.com](mailto:nisararshi25@gmail.cuoom)
-- **Faraz Sohail** - [kingfarazsohail786@gmail.com](mailto:kingfarazsohail786@gmail.com)
+- Arshi Nisar — Project lead: project coordination, work distribution, management, and testing
+- Hamza Yaseen — Logic & backend: core logic, status engine, storage, tests, API
+- Faraz Sohail — UI & frontend: page structure, components, styling
 
-## 📄 License
+## License
 
 This project is private and intended for personal or educational use.
-
-
-**FreshFirst** - Keep food fresh, reduce food waste. 🌱

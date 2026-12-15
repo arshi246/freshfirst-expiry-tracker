@@ -51,7 +51,7 @@ export default function MealSuggestion({ foods }: Props) {
   const hasFoods = foods.length > 0;
 
   return (
-    <section className="rounded-2xl border border-green-200 bg-green-50 p-5 dark:border-green-900 dark:bg-green-950/40">
+    <section className="rounded-2xl border border-green-200/80 bg-green-50 p-5 shadow-sm dark:border-green-900 dark:bg-green-950/40 dark:shadow-none">
 
       {/* Heading */}
       <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export default function MealSuggestion({ foods }: Props) {
         type="button"
         onClick={handleSuggest}
         disabled={!hasFoods || isLoading}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-green-700/50"
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none dark:bg-green-600 dark:hover:bg-green-500 dark:disabled:bg-gray-800 dark:disabled:text-gray-500"
       >
         {isLoading ? (
           <>

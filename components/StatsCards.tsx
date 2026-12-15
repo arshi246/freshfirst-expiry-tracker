@@ -20,6 +20,7 @@ export default function StatsCards({ foods }: Props) {
       subtitle: "Items stored",
       icon: Package,
       color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+      valueColor: "text-gray-950 dark:text-gray-50",
     },
     {
       title: "Fresh Foods",
@@ -27,6 +28,7 @@ export default function StatsCards({ foods }: Props) {
       subtitle: "Good to consume",
       icon: CheckCircle,
       color: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+      valueColor: "text-green-700 dark:text-green-400",
     },
     {
       title: "Expiring Soon",
@@ -34,6 +36,7 @@ export default function StatsCards({ foods }: Props) {
       subtitle: "Use them soon",
       icon: Clock,
       color: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
+      valueColor: "text-orange-600 dark:text-orange-400",
     },
     {
       title: "Expired",
@@ -41,6 +44,7 @@ export default function StatsCards({ foods }: Props) {
       subtitle: "Check these items",
       icon: AlertTriangle,
       color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
+      valueColor: "text-red-600 dark:text-red-400",
     },
   ];
 
@@ -52,7 +56,7 @@ export default function StatsCards({ foods }: Props) {
         return (
           <div
             key={stat.title}
-            className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+            className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_10px_30px_rgb(15_23_42/0.06)] transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-gray-900/80 dark:shadow-none dark:hover:border-white/20"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -60,7 +64,7 @@ export default function StatsCards({ foods }: Props) {
                   {stat.title}
                 </p>
 
-                <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className={`mt-2 text-3xl font-bold tracking-tight ${stat.valueColor}`}>
                   {stat.value}
                 </h2>
 
@@ -69,8 +73,8 @@ export default function StatsCards({ foods }: Props) {
                 </p>
               </div>
 
-              <div className={`rounded-xl p-3 ${stat.color}`}>
-                <Icon size={23} />
+              <div className={`rounded-2xl p-3.5 ${stat.color}`}>
+                <Icon size={24} strokeWidth={2.25} />
               </div>
             </div>
           </div>

@@ -44,20 +44,21 @@ export default function UseFirstCard({ foods }: Props) {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
-    <section className="rounded-2xl border border-orange-200 bg-orange-50 p-5 dark:border-orange-900 dark:bg-orange-950/40">
+    <section className="relative overflow-hidden rounded-2xl border border-green-200 bg-gradient-to-br from-green-50 via-emerald-50 to-white p-5 shadow-[0_14px_34px_rgb(21_128_61/0.1)] dark:border-green-800/70 dark:from-green-950/70 dark:via-emerald-950/50 dark:to-gray-900 dark:shadow-none">
+      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-green-200/50 blur-2xl dark:bg-green-700/10" />
 
       {/* Heading */}
-      <div className="flex items-center gap-2">
-        <div className="rounded-lg bg-orange-100 p-2 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
+      <div className="relative flex items-center gap-3">
+        <div className="rounded-xl bg-green-600 p-2.5 text-white shadow-sm dark:bg-green-500">
           <Lightbulb size={20} />
         </div>
 
         <div>
-          <h2 className="font-bold text-gray-900 dark:text-gray-100">
+          <h2 className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-700 dark:text-green-300">
             Use First
           </h2>
 
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="mt-1 text-sm text-green-900/70 dark:text-green-100/70">
             Prioritize this item.
           </p>
         </div>
@@ -65,13 +66,13 @@ export default function UseFirstCard({ foods }: Props) {
 
       {/* Priority Food */}
       {priorityFood ? (
-        <div className="mt-4">
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-white p-3 dark:bg-gray-900">
-            <span className="font-medium text-gray-800 dark:text-gray-200">
+        <div className="relative mt-5">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-green-100 bg-white/90 p-4 shadow-sm dark:border-green-900/60 dark:bg-gray-900/80">
+            <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
               {priorityFood.name}
             </span>
 
-            <span className="flex items-center gap-1 text-xs text-orange-700 dark:text-orange-400">
+            <span className="flex items-center gap-1 text-xs font-semibold text-green-700 dark:text-green-400">
               <Clock size={14} />
               {priorityFood.expiryDate}
             </span>
