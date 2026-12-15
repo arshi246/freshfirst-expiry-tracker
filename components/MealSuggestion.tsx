@@ -51,20 +51,20 @@ export default function MealSuggestion({ foods }: Props) {
   const hasFoods = foods.length > 0;
 
   return (
-    <section className="rounded-2xl border border-green-200 bg-green-50 p-5">
+    <section className="rounded-2xl border border-green-200 bg-green-50 p-5 dark:border-green-900 dark:bg-green-950/40">
 
       {/* Heading */}
       <div className="flex items-center gap-2">
-        <div className="rounded-lg bg-green-100 p-2 text-green-700">
+        <div className="rounded-lg bg-green-100 p-2 text-green-700 dark:bg-green-900/50 dark:text-green-300">
           <ChefHat size={20} />
         </div>
 
         <div>
-          <h2 className="font-bold text-gray-900">
+          <h2 className="font-bold text-gray-900 dark:text-gray-100">
             AI Meal Idea
           </h2>
 
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             A quick meal from what you have.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function MealSuggestion({ foods }: Props) {
       {/* Result */}
       <div className="mt-4">
         {state.status === "idle" && (
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             {hasFoods
               ? "Tap the button for a short AI meal suggestion."
               : "Add some food items to get a meal suggestion."}
@@ -81,21 +81,21 @@ export default function MealSuggestion({ foods }: Props) {
         )}
 
         {state.status === "loading" && (
-          <p className="flex items-center gap-2 text-sm text-gray-600">
-            <LoaderCircle className="animate-spin text-green-700" size={16} />
+          <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+            <LoaderCircle className="animate-spin text-green-700 dark:text-green-400" size={16} />
             Thinking of a meal idea...
           </p>
         )}
 
         {state.status === "success" && (
-          <div className="flex items-start gap-2 rounded-xl bg-white p-3">
-            <Sparkles className="mt-0.5 shrink-0 text-green-700" size={16} />
-            <p className="text-sm text-gray-800">{state.suggestion}</p>
+          <div className="flex items-start gap-2 rounded-xl bg-white p-3 dark:bg-gray-900">
+            <Sparkles className="mt-0.5 shrink-0 text-green-700 dark:text-green-400" size={16} />
+            <p className="text-sm text-gray-800 dark:text-gray-200">{state.suggestion}</p>
           </div>
         )}
 
         {state.status === "error" && (
-          <p className="flex items-start gap-2 rounded-xl bg-white p-3 text-sm text-red-700">
+          <p className="flex items-start gap-2 rounded-xl bg-white p-3 text-sm text-red-700 dark:bg-gray-900 dark:text-red-400">
             <CircleExclamationPoint className="mt-0.5 shrink-0" size={16} />
             {state.message}
           </p>

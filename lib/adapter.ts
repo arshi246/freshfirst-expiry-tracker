@@ -5,23 +5,39 @@
 
 import type { Food, FoodStatus as UIFoodStatus } from "@/types/food";
 import type { FoodItem } from "@/lib/types";
-import { getStatus, type FoodStatus as BackendStatus } from "@/lib/status";
+import {
+  getStatus,
+  mapBackendStatusToUI,
+  type FoodStatus as BackendStatus,
+} from "@/lib/status";
+
+/**
+ * Convert a FoodItem id (numeric string or UUID) to a stable numeric UI id
+ */
+function toNumericId(id: string): number {
+  if (/^\d+$/.test(id)) {
+    return Number(id);
+  }
+
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  }
+
+  return Math.abs(hash);
+}
 
 /**
  * Convert Person 2's backend FoodItem to Person 1's UI Food type
  */
 export function foodItemToFood(item: FoodItem): Food {
-  // Map backend status to UI status
-  const backendStatus = getStatus(item.expiryDate);
-  const uiStatus: UIFoodStatus = mapBackendStatusToUI(backendStatus);
-
   return {
-    id: parseInt(item.id.replace(/\D/g, "")) || Date.now(), // Extract number from UUID or use timestamp
+    id: toNumericId(item.id),
     name: item.name,
-    category: "General", // Default category since FoodItem doesn't have this
-    quantity: "1", // Default quantity since FoodItem doesn't have this
+    category: item.category ?? "General",
+    quantity: item.quantity ?? "1",
     expiryDate: item.expiryDate,
-    status: uiStatus,
+    status: mapBackendStatusToUI(getStatus(item.expiryDate)),
   };
 }
 
@@ -34,26 +50,9 @@ export function foodToFoodItem(food: Food): FoodItem {
     name: food.name,
     expiryDate: food.expiryDate,
     createdAt: new Date().toISOString(),
+    category: food.category,
+    quantity: food.quantity,
   };
-}
-
-/**
- * Map backend status to UI status
- * Backend: "Expired" | "Use Today" | "Use Soon" | "Fresh"
- * UI: "expired" | "expiring" | "fresh"
- */
-function mapBackendStatusToUI(backendStatus: BackendStatus): UIFoodStatus {
-  switch (backendStatus) {
-    case "Expired":
-      return "expired";
-    case "Use Today":
-    case "Use Soon":
-      return "expiring";
-    case "Fresh":
-      return "fresh";
-    default:
-      return "fresh";
-  }
 }
 
 /**

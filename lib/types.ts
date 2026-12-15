@@ -3,4 +3,6 @@ export type FoodItem = {
   name: string;
   expiryDate: string;
   createdAt: string;
+  category?: string;
+  quantity?: string;
 };

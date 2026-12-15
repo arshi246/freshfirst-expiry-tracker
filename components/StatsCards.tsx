@@ -19,28 +19,28 @@ export default function StatsCards({ foods }: Props) {
       value: foods.length,
       subtitle: "Items stored",
       icon: Package,
-      color: "bg-blue-100 text-blue-700",
+      color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
     },
     {
       title: "Fresh Foods",
       value: foods.filter((food) => food.status === "fresh").length,
       subtitle: "Good to consume",
       icon: CheckCircle,
-      color: "bg-green-100 text-green-700",
+      color: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
     },
     {
       title: "Expiring Soon",
       value: foods.filter((food) => food.status === "expiring").length,
       subtitle: "Use them soon",
       icon: Clock,
-      color: "bg-orange-100 text-orange-700",
+      color: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
     },
     {
       title: "Expired",
       value: foods.filter((food) => food.status === "expired").length,
       subtitle: "Check these items",
       icon: AlertTriangle,
-      color: "bg-red-100 text-red-700",
+      color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
     },
   ];
 
@@ -52,19 +52,19 @@ export default function StatsCards({ foods }: Props) {
         return (
           <div
             key={stat.title}
-            className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   {stat.title}
                 </p>
 
-                <h2 className="mt-2 text-3xl font-bold text-gray-900">
+                <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">
                   {stat.value}
                 </h2>
 
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                   {stat.subtitle}
                 </p>
               </div>

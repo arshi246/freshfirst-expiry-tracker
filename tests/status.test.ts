@@ -1,5 +1,10 @@
 import { describe, it, expect } from "@jest/globals";
-import { getStatus, getDaysRemaining, getFoodStatus } from "../lib/status";
+import {
+  getStatus,
+  getDaysRemaining,
+  getFoodStatus,
+  mapBackendStatusToUI,
+} from "../lib/status";
 
 describe("Status Engine", () => {
   // Helper to create date strings in local timezone
@@ -76,6 +81,21 @@ describe("Status Engine", () => {
     it("should return correct days for future dates", () => {
       const futureDate = getDateString(7);
       expect(getDaysRemaining(futureDate)).toBe(7);
+    });
+  });
+
+  describe("mapBackendStatusToUI", () => {
+    it("should map Expired to expired", () => {
+      expect(mapBackendStatusToUI("Expired")).toBe("expired");
+    });
+
+    it("should map Use Today and Use Soon to expiring", () => {
+      expect(mapBackendStatusToUI("Use Today")).toBe("expiring");
+      expect(mapBackendStatusToUI("Use Soon")).toBe("expiring");
+    });
+
+    it("should map Fresh to fresh", () => {
+      expect(mapBackendStatusToUI("Fresh")).toBe("fresh");
     });
   });
 

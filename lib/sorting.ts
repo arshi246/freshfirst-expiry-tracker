@@ -1,6 +1,4 @@
-import { FoodItem } from "./types";
-
-export function sortByExpiry(items: FoodItem[]): FoodItem[] {
+export function sortByExpiry<T extends { expiryDate: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => {
     return (
       new Date(a.expiryDate).getTime() -

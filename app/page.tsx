@@ -1,7 +1,7 @@
 ﻿
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import Header from "@/components/Header";
 import Dashboard from "@/components/Dashboard";
@@ -12,13 +12,18 @@ import UseFirstCard from "@/components/UseFirstCard";
 import MealSuggestion from "@/components/MealSuggestion";
 import FoodList from "@/components/FoodList";
 import SafetyNote from "@/components/SafetyNote";
+import DataActions from "@/components/DataActions";
+import UndoBar from "@/components/UndoBar";
 
-import type { Food } from "@/types/food";
-import { getStatus } from "@/lib/status";
+import type { Food, FoodFilter } from "@/types/food";
+import { getStatus, mapBackendStatusToUI } from "@/lib/status";
+import { sortByExpiry } from "@/lib/sorting";
+import { filterByUIStatus } from "@/lib/filtering";
+import { loadFoodItems, saveFoodItems } from "@/lib/storage";
+import { foodItemsToFoods, foodsToFoodItems } from "@/lib/adapter";
+import { createUndoManager } from "@/lib/undo";
 
-type Filter = "all" | "fresh" | "expiring" | "expired";
-
-// Sample food data (used only if localStorage is empty)
+// Sample food data (used only if storage is empty)
 const initialFoods: Food[] = [
   {
     id: 1,
@@ -54,74 +59,69 @@ const initialFoods: Food[] = [
   },
 ];
 
-// Helper to map backend status to UI status
-function mapBackendStatusToUI(backendStatus: string): "fresh" | "expiring" | "expired" {
-  switch (backendStatus) {
-    case "Expired":
-      return "expired";
-    case "Use Today":
-    case "Use Soon":
-      return "expiring";
-    case "Fresh":
-      return "fresh";
-    default:
-      return "fresh";
-  }
-}
+const LEGACY_STORAGE_KEY = "freshfirst-foods-ui";
 
 // Helper to calculate status for a food item
 function calculateFoodStatus(food: Food): Food {
-  const backendStatus = getStatus(food.expiryDate);
   return {
     ...food,
-    status: mapBackendStatusToUI(backendStatus),
+    status: mapBackendStatusToUI(getStatus(food.expiryDate)),
   };
 }
 
 export default function Home() {
-  // Load from localStorage on mount
-  const [foods, setFoods] = useState<Food[]>(() => {
-    if (typeof window === "undefined") return initialFoods;
-    
-    try {
-      const stored = localStorage.getItem("freshfirst-foods-ui");
-      if (stored) {
-        const loadedFoods = JSON.parse(stored) as Food[];
-        // Recalculate status for all loaded foods
-        return loadedFoods.map(calculateFoodStatus);
-      }
-    } catch (error) {
-      console.error("Failed to load foods from localStorage:", error);
-    }
-    return initialFoods;
-  });
-
+  const [foods, setFoods] = useState<Food[]>(initialFoods);
   const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState<Filter>("all");
+  const [activeFilter, setActiveFilter] = useState<FoodFilter>("all");
+  const [deletedFood, setDeletedFood] = useState<Food | null>(null);
+  const [hasLoaded, setHasLoaded] = useState(false);
 
-  // Save to localStorage whenever foods change
+  const undoManager = useRef(createUndoManager<Food>());
+
+  // Load persisted foods once on mount (and migrate the old UI storage key)
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    const storedItems = loadFoodItems();
+
+    if (storedItems.length > 0) {
+      setFoods(foodItemsToFoods(storedItems));
+    } else {
       try {
-        localStorage.setItem("freshfirst-foods-ui", JSON.stringify(foods));
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+
+        if (legacy) {
+          const migrated = (JSON.parse(legacy) as Food[]).map(
+            calculateFoodStatus
+          );
+
+          saveFoodItems(foodsToFoodItems(migrated));
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+          setFoods(migrated);
+        }
       } catch (error) {
-        console.error("Failed to save foods to localStorage:", error);
+        console.error("Failed to migrate legacy food storage:", error);
       }
     }
-  }, [foods]);
 
-  // Update status daily (recalculate when component mounts)
+    setHasLoaded(true);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Persist foods whenever they change (after the initial load)
+  useEffect(() => {
+    if (!hasLoaded) return;
+
+    saveFoodItems(foodsToFoodItems(foods));
+  }, [foods, hasLoaded]);
+
+  // Recalculate statuses on mount and once a day
   useEffect(() => {
     const updateStatuses = () => {
-      setFoods((currentFoods) =>
-        currentFoods.map(calculateFoodStatus)
-      );
+      setFoods((currentFoods) => currentFoods.map(calculateFoodStatus));
     };
 
-    // Update immediately
     updateStatuses();
 
-    // Set up interval to check daily (every 24 hours)
     const interval = setInterval(updateStatuses, 24 * 60 * 60 * 1000);
 
     return () => clearInterval(interval);
@@ -129,15 +129,13 @@ export default function Home() {
 
   // Add food
   function handleAddFood(food: Food) {
-    // Recalculate status when adding
-    const foodWithStatus = calculateFoodStatus(food);
-    setFoods((previous) => [foodWithStatus, ...previous]);
+    setFoods((previous) => [calculateFoodStatus(food), ...previous]);
   }
 
   // Edit food
   function handleEditFood(updatedFood: Food) {
-    // Recalculate status when editing
     const foodWithStatus = calculateFoodStatus(updatedFood);
+
     setFoods((previous) =>
       previous.map((food) =>
         food.id === foodWithStatus.id ? foodWithStatus : food
@@ -145,35 +143,69 @@ export default function Home() {
     );
   }
 
-  // Delete food
+  // Delete food (keeps it around so it can be undone)
   function handleDeleteFood(id: number) {
-    setFoods((previous) =>
-      previous.filter((food) => food.id !== id)
-    );
+    const food = foods.find((item) => item.id === id);
+
+    if (!food) return;
+
+    undoManager.current.storeDeletedItem(food);
+    setFoods((previous) => previous.filter((item) => item.id !== id));
+    setDeletedFood(food);
+  }
+
+  const handleUndoDelete = useCallback(() => {
+    const item = undoManager.current.getDeletedItem();
+
+    if (!item) return;
+
+    setFoods((previous) => [calculateFoodStatus(item), ...previous]);
+    undoManager.current.clearDeletedItem();
+    setDeletedFood(null);
+  }, []);
+
+  const handleDismissUndo = useCallback(() => {
+    undoManager.current.clearDeletedItem();
+    setDeletedFood(null);
+  }, []);
+
+  // Replace the list with imported data
+  function handleImportFoods(importedFoods: Food[]) {
+    setFoods(importedFoods.map(calculateFoodStatus));
+  }
+
+  // Merge example data, skipping items that already exist
+  function handleLoadExample(exampleFoods: Food[]) {
+    setFoods((previous) => {
+      const existing = new Set(
+        previous.map((food) => `${food.name.toLowerCase()}|${food.expiryDate}`)
+      );
+
+      const additions = exampleFoods
+        .filter(
+          (food) => !existing.has(`${food.name.toLowerCase()}|${food.expiryDate}`)
+        )
+        .map(calculateFoodStatus);
+
+      return [...previous, ...additions];
+    });
   }
 
   // Search, filter, and sort foods
   const filteredFoods = useMemo(() => {
-    const filtered = foods.filter((food) => {
-      const matchesSearch =
-        food.name.toLowerCase().includes(search.toLowerCase()) ||
-        food.category.toLowerCase().includes(search.toLowerCase());
+    const query = search.trim().toLowerCase();
 
-      const matchesFilter =
-        activeFilter === "all" ||
-        food.status === activeFilter;
+    const searched = foods.filter(
+      (food) =>
+        food.name.toLowerCase().includes(query) ||
+        food.category.toLowerCase().includes(query)
+    );
 
-      return matchesSearch && matchesFilter;
-    });
-
-    // Sort by expiry date (closest first) - manual sort to work with Food type
-    return [...filtered].sort((a, b) => {
-      return new Date(a.expiryDate).getTime() - new Date(b.expiryDate).getTime();
-    });
+    return sortByExpiry(filterByUIStatus(searched, activeFilter));
   }, [foods, search, activeFilter]);
 
   return (
-    <main className="min-h-screen bg-[#f8faf7]">
+    <main className="min-h-screen bg-[#f8faf7] dark:bg-gray-950">
 
       {/* Header */}
       <Header />
@@ -182,6 +214,13 @@ export default function Home() {
 
         {/* Dashboard and Statistics */}
         <Dashboard foods={foods} />
+
+        {/* Data actions (export/import/example data) */}
+        <DataActions
+          foods={foods}
+          onImport={handleImportFoods}
+          onLoadExample={handleLoadExample}
+        />
 
         {/* Main Layout */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -193,14 +232,14 @@ export default function Home() {
             <AddFoodForm onAdd={handleAddFood} />
 
             {/* Search and Filters */}
-            <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
 
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                   Find Your Food
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                   Search and filter your stored food items.
                 </p>
               </div>
@@ -241,11 +280,20 @@ export default function Home() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-12 border-t border-gray-200 py-6 text-center text-sm text-gray-500">
-          ┬⌐ 2026 FreshFirst. Keep food fresh, reduce food waste.
+        <footer className="mt-12 border-t border-gray-200 py-6 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
+          © 2026 FreshFirst. Keep food fresh, reduce food waste.
         </footer>
 
       </div>
+
+      {deletedFood && (
+        <UndoBar
+          key={deletedFood.id}
+          message={`Deleted "${deletedFood.name}"`}
+          onUndo={handleUndoDelete}
+          onDismiss={handleDismissUndo}
+        />
+      )}
     </main>
   );
 }

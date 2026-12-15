@@ -1,14 +1,14 @@
 import { FoodItem } from "./types";
 
-export function createUndoManager() {
-  let deletedItem: FoodItem | null = null;
+export function createUndoManager<T = FoodItem>() {
+  let deletedItem: T | null = null;
 
   return {
-    storeDeletedItem(item: FoodItem) {
+    storeDeletedItem(item: T) {
       deletedItem = item;
     },
 
-    getDeletedItem(): FoodItem | null {
+    getDeletedItem(): T | null {
       return deletedItem;
     },
 

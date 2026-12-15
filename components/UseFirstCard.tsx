@@ -44,20 +44,20 @@ export default function UseFirstCard({ foods }: Props) {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
-    <section className="rounded-2xl border border-orange-200 bg-orange-50 p-5">
+    <section className="rounded-2xl border border-orange-200 bg-orange-50 p-5 dark:border-orange-900 dark:bg-orange-950/40">
 
       {/* Heading */}
       <div className="flex items-center gap-2">
-        <div className="rounded-lg bg-orange-100 p-2 text-orange-700">
+        <div className="rounded-lg bg-orange-100 p-2 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
           <Lightbulb size={20} />
         </div>
 
         <div>
-          <h2 className="font-bold text-gray-900">
+          <h2 className="font-bold text-gray-900 dark:text-gray-100">
             Use First
           </h2>
 
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             Prioritize this item.
           </p>
         </div>
@@ -66,19 +66,19 @@ export default function UseFirstCard({ foods }: Props) {
       {/* Priority Food */}
       {priorityFood ? (
         <div className="mt-4">
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-white p-3">
-            <span className="font-medium text-gray-800">
+          <div className="flex items-center justify-between gap-3 rounded-xl bg-white p-3 dark:bg-gray-900">
+            <span className="font-medium text-gray-800 dark:text-gray-200">
               {priorityFood.name}
             </span>
 
-            <span className="flex items-center gap-1 text-xs text-orange-700">
+            <span className="flex items-center gap-1 text-xs text-orange-700 dark:text-orange-400">
               <Clock size={14} />
               {priorityFood.expiryDate}
             </span>
           </div>
         </div>
       ) : (
-        <p className="mt-4 text-sm text-gray-600">
+        <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
           No items need urgent attention.
         </p>
       )}

@@ -1,19 +1,36 @@
-import { FoodItem } from "./types";
-import { getStatus, FoodStatus } from "./status";
+import type { FoodFilter } from "../types/food";
+import { getStatus, mapBackendStatusToUI, FoodStatus } from "./status";
 
-export type FilterType = "All" | "Fresh" | "Use Soon" | "Use Today" | "Expired";
+export type FilterType = "All" | FoodStatus;
 
-export function filterFoodItems(items: FoodItem[], filter: FilterType): FoodItem[] {
+export function filterFoodItems<T extends { expiryDate: string }>(
+  items: T[],
+  filter: FilterType
+): T[] {
   if (filter === "All") {
     return items;
   }
 
-  return items.filter((item) => {
-    const status = getStatus(item.expiryDate);
-    return status === filter;
-  });
+  return items.filter((item) => getStatus(item.expiryDate) === filter);
 }
 
-export function filterByStatus(items: FoodItem[], status: FoodStatus): FoodItem[] {
+export function filterByStatus<T extends { expiryDate: string }>(
+  items: T[],
+  status: FoodStatus
+): T[] {
   return items.filter((item) => getStatus(item.expiryDate) === status);
+}
+
+// Filter using the UI statuses ("all" | "fresh" | "expiring" | "expired")
+export function filterByUIStatus<T extends { expiryDate: string }>(
+  items: T[],
+  filter: FoodFilter
+): T[] {
+  if (filter === "all") {
+    return items;
+  }
+
+  return items.filter(
+    (item) => mapBackendStatusToUI(getStatus(item.expiryDate)) === filter
+  );
 }

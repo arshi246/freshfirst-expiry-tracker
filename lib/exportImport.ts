@@ -15,8 +15,8 @@ export function downloadJSON(items: FoodItem[], filename = "freshfirst-export.js
   link.href = url;
   link.download = filename;
   link.click();
-  
-  URL.revokeObjectURL(url);
+
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 // Validate imported food items
@@ -30,7 +30,8 @@ export function validateFoodItems(data: unknown): FoodItem[] {
       throw new Error(`Invalid item at index ${index}: expected an object`);
     }
 
-    const { id, name, expiryDate, createdAt } = item as Record<string, unknown>;
+    const { id, name, expiryDate, createdAt, category, quantity } =
+      item as Record<string, unknown>;
 
     if (typeof id !== "string" || !id) {
       throw new Error(`Invalid item at index ${index}: missing or invalid id`);
@@ -48,7 +49,17 @@ export function validateFoodItems(data: unknown): FoodItem[] {
       throw new Error(`Invalid item at index ${index}: missing or invalid createdAt`);
     }
 
-    return { id, name, expiryDate, createdAt };
+    const foodItem: FoodItem = { id, name, expiryDate, createdAt };
+
+    if (typeof category === "string") {
+      foodItem.category = category;
+    }
+
+    if (typeof quantity === "string") {
+      foodItem.quantity = quantity;
+    }
+
+    return foodItem;
   });
 }
 

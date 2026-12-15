@@ -1,3 +1,5 @@
+import type { FoodStatus as UIFoodStatus } from "../types/food";
+
 export type FoodStatus = "Expired" | "Use Today" | "Use Soon" | "Fresh";
 
 export function getDaysRemaining(expiryDate: string): number {
@@ -39,4 +41,19 @@ export function getFoodStatus(expiryDate: string): {
   const status = getStatus(expiryDate);
 
   return { status, daysRemaining };
+}
+
+// Single source of truth for converting backend statuses to UI statuses
+export function mapBackendStatusToUI(status: FoodStatus): UIFoodStatus {
+  switch (status) {
+    case "Expired":
+      return "expired";
+    case "Use Today":
+    case "Use Soon":
+      return "expiring";
+    case "Fresh":
+      return "fresh";
+    default:
+      return "fresh";
+  }
 }
