@@ -1,15 +1,47 @@
 
+"use client";
+
+import { useState, useEffect } from "react";
 import { Clock, Lightbulb } from "lucide-react";
 import type { Food } from "@/types/food";
+import { getUseFirstItem } from "@/lib/useFirst";
 
 type Props = {
   foods: Food[];
 };
 
 export default function UseFirstCard({ foods }: Props) {
-  const priorityFoods = foods.filter(
-    (food) => food.status === "expiring"
-  );
+  const [priorityFood, setPriorityFood] = useState<Food | null>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  // Ensure we're on the client before calling date-dependent functions
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+
+    // Convert Food[] to FoodItem[] format for backend logic
+    const foodItems = foods.map((food) => ({
+      id: food.id.toString(),
+      name: food.name,
+      expiryDate: food.expiryDate,
+      createdAt: food.expiryDate,
+    }));
+
+    // Use backend logic to find the most urgent item
+    const priorityItem = getUseFirstItem(foodItems);
+
+    // Find the corresponding Food object
+    const foundFood = priorityItem
+      ? foods.find((f) => f.id.toString() === priorityItem.id)
+      : null;
+
+    setPriorityFood(foundFood || null);
+  }, [foods, isClient]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <section className="rounded-2xl border border-orange-200 bg-orange-50 p-5">
@@ -26,33 +58,28 @@ export default function UseFirstCard({ foods }: Props) {
           </h2>
 
           <p className="text-sm text-gray-600">
-            Prioritize these items.
+            Prioritize this item.
           </p>
         </div>
       </div>
 
-      {/* Priority Foods */}
-      {priorityFoods.length > 0 ? (
-        <div className="mt-4 space-y-2">
-          {priorityFoods.map((food) => (
-            <div
-              key={food.id}
-              className="flex items-center justify-between gap-3 rounded-xl bg-white p-3"
-            >
-              <span className="font-medium text-gray-800">
-                {food.name}
-              </span>
+      {/* Priority Food */}
+      {priorityFood ? (
+        <div className="mt-4">
+          <div className="flex items-center justify-between gap-3 rounded-xl bg-white p-3">
+            <span className="font-medium text-gray-800">
+              {priorityFood.name}
+            </span>
 
-              <span className="flex items-center gap-1 text-xs text-orange-700">
-                <Clock size={14} />
-                {food.expiryDate}
-              </span>
-            </div>
-          ))}
+            <span className="flex items-center gap-1 text-xs text-orange-700">
+              <Clock size={14} />
+              {priorityFood.expiryDate}
+            </span>
+          </div>
         </div>
       ) : (
         <p className="mt-4 text-sm text-gray-600">
-          No items marked as expiring soon.
+          No items need urgent attention.
         </p>
       )}
 

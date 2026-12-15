@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { Food } from "@/types/food";
+import { getStatus } from "@/lib/status";
 
 type Props = {
   onAdd: (food: Food) => void;
@@ -15,6 +16,21 @@ function getTodayString(): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+// Helper to map backend status to UI status
+function mapBackendStatusToUI(backendStatus: string): "fresh" | "expiring" | "expired" {
+  switch (backendStatus) {
+    case "Expired":
+      return "expired";
+    case "Use Today":
+    case "Use Soon":
+      return "expiring";
+    case "Fresh":
+      return "fresh";
+    default:
+      return "fresh";
+  }
 }
 
 export default function AddFoodForm({ onAdd }: Props) {
@@ -62,13 +78,17 @@ export default function AddFoodForm({ onAdd }: Props) {
       return;
     }
 
+    // Calculate status automatically from expiry date
+    const backendStatus = getStatus(expiryDate);
+    const uiStatus = mapBackendStatusToUI(backendStatus);
+
     onAdd({
       id: Date.now(),
       name: name.trim(),
       category,
       quantity: quantity.trim(),
       expiryDate,
-      status: "fresh",
+      status: uiStatus,
     });
 
     setName("");
